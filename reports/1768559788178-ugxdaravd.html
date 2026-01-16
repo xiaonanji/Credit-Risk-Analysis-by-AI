@@ -1,0 +1,383 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>DPD Roll-Rate & Migration Report — Latest Month 2025-12</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color:#111; line-height:1.35; }
+    h1, h2, h3 { margin: 0.6em 0 0.35em; }
+    .subtle { color:#444; font-size: 0.95em; }
+    .callout { border:1px solid #ddd; padding:12px 14px; border-radius:8px; background:#fafafa; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+    th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+    th { background: #f2f5f9; text-align: left; }
+    .right { text-align:right; }
+    .center { text-align:center; }
+    .small { font-size: 0.92em; }
+    .good { color: #0b6b0b; }
+    .bad { color: #8a0000; }
+    .warn { color: #7a4b00; }
+    ul { margin-top: 6px; }
+    .note { font-size:0.9em; color:#444; }
+  </style>
+</head>
+
+<body>
+  <h1>DPD Roll-Rate & Migration Report</h1>
+  <div class="subtle">
+    Latest month (focus): <b>2025-12</b> &nbsp;|&nbsp; Comparisons: <b>MoM</b> vs 2025-11 and <b>YoY</b> vs 2024-12 (where available)
+  </div>
+
+  <div class="callout">
+    <h2>Executive summary (what experienced credit risk analysts look for)</h2>
+    <ul>
+      <li><b>Early delinquency pressure:</b> flow from <i>Current → X MPD</i> (0–30 DPD) and persistence within X MPD are leading indicators for future 60+ DPD.</li>
+      <li><b>Back-book risk:</b> roll from <i>1 MPD → 2 MPD → 3 MPD</i> (31–120 DPD) is the key “pipeline” into serious delinquency and loss.</li>
+      <li><b>Cure effectiveness:</b> transitions from delinquent buckets back to <i>Current</i> (and to a lesser extent to <i>Low arrears balance</i>) indicate collections effectiveness and seasonality effects.</li>
+      <li><b>Loss realization:</b> movement into <i>WO</i> (write-off) is not “in-force”; WO→WO is cumulative historical stock and should be separated from performance metrics.</li>
+      <li><b>Materiality filter:</b> emphasize cells/buckets with <b>&gt; $100k</b> net balance; de-emphasize smaller flows that do not move portfolio risk.</li>
+    </ul>
+    <div class="note">
+      This report is computed on a <b>balance-weighted</b> basis where possible. “Roll rate” for a source bucket S to a destination bucket D is:
+      <b>Balance(S→D) / Total Balance leaving S</b> for the transition month.
+    </div>
+  </div>
+
+  <h2>Portfolio coverage</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>PORTFOLIO_ID</th>
+        <th>Latest MONTH_ID in file</th>
+        <th>YoY baseline availability (2024-12)</th>
+        <th>Comments</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>ZP</b></td>
+        <td>2025-12</td>
+        <td>Yes (2024-12 present)</td>
+        <td>Full MoM (2025-11→2025-12) and partial YoY comparisons feasible.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Portfolio: ZP — 2025-12 performance deep dive</h2>
+
+  <h3>1) Key in-force exposures & “where to look first” (2025-12)</h3>
+  <div class="callout">
+    <ul>
+      <li><b>Current staying Current:</b> 585.1m balance remained Current (b.Current→b.Current). This is the largest in-force stable segment.</li>
+      <li><b>Early delinquency inflow (flow-to-delinquency):</b> 20.0m balance moved <b>Current→X MPD</b> in Dec-25.</li>
+      <li><b>Serious delinquency pipeline:</b>
+        <ul>
+          <li>X MPD→1 MPD: 5.88m</li>
+          <li>1 MPD→2 MPD: 4.38m</li>
+          <li>2 MPD→3 MPD: 3.51m</li>
+          <li>3 MPD→4 MPD: 3.14m</li>
+          <li>4 MPD→5 MPD: 3.33m</li>
+        </ul>
+      </li>
+      <li><b>Write-off activity (not in-force):</b> 2.97m moved <b>5 MPD→WO</b> in Dec-25 (material loss realization/charge-off flow).</li>
+    </ul>
+  </div>
+
+  <h3>2) MoM (2025-12 vs 2025-11): major movements (balance-weighted, material flows &gt; $100k)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Metric / Flow (Balance)</th>
+        <th class="right">2025-11</th>
+        <th class="right">2025-12</th>
+        <th class="right">MoM Δ</th>
+        <th>Interpretation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Current→Current</b></td>
+        <td class="right">584,551,913</td>
+        <td class="right">585,136,429</td>
+        <td class="right good">+584,516</td>
+        <td>Stable in-force book; modest improvement in “stay-current” balance.</td>
+      </tr>
+      <tr>
+        <td><b>Current→X MPD</b> (flow-to-early-delinquency)</td>
+        <td class="right">28,965,827</td>
+        <td class="right">19,985,026</td>
+        <td class="right good">-8,980,802</td>
+        <td class="good"><b>Improvement:</b> materially lower new inflow into 1–30 DPD in Dec vs Nov.</td>
+      </tr>
+      <tr>
+        <td><b>X MPD→Current</b> (cure to current)</td>
+        <td class="right">12,987,485</td>
+        <td class="right">23,779,947</td>
+        <td class="right good">+10,792,461</td>
+        <td class="good"><b>Improvement:</b> strong cure uplift from early delinquency back to Current (collections / seasonality / billing timing).</td>
+      </tr>
+      <tr>
+        <td><b>X MPD→X MPD</b> (persistence)</td>
+        <td class="right">19,418,974</td>
+        <td class="right">18,575,437</td>
+        <td class="right good">-843,536</td>
+        <td>Slightly less “stuck” early delinquency MoM.</td>
+      </tr>
+      <tr>
+        <td><b>X MPD→1 MPD</b> (roll forward)</td>
+        <td class="right">6,719,263</td>
+        <td class="right">5,879,778</td>
+        <td class="right good">-839,485</td>
+        <td class="good">Less early-stage roll into 31–60 DPD.</td>
+      </tr>
+      <tr>
+        <td><b>1 MPD→2 MPD</b></td>
+        <td class="right">4,245,584</td>
+        <td class="right">4,381,381</td>
+        <td class="right warn">+135,797</td>
+        <td class="warn">Slight deterioration: more 31–60 rolling into 61–90 DPD.</td>
+      </tr>
+      <tr>
+        <td><b>2 MPD→3 MPD</b></td>
+        <td class="right">3,787,709</td>
+        <td class="right">3,509,954</td>
+        <td class="right good">-277,755</td>
+        <td>Pipeline into 91–120 DPD eased MoM.</td>
+      </tr>
+      <tr>
+        <td><b>3 MPD→4 MPD</b></td>
+        <td class="right">3,775,564</td>
+        <td class="right">3,137,400</td>
+        <td class="right good">-638,163</td>
+        <td class="good">Material improvement: fewer balances rolling from 91–120 to 121–150 DPD.</td>
+      </tr>
+      <tr>
+        <td><b>4 MPD→5 MPD</b></td>
+        <td class="right">3,254,326</td>
+        <td class="right">3,332,781</td>
+        <td class="right warn">+78,455</td>
+        <td class="warn">Marginal deterioration: more balances reaching 151–180 DPD.</td>
+      </tr>
+      <tr>
+        <td><b>5 MPD→WO</b> (charge-off / write-off flow)</td>
+        <td class="right">2,301,869</td>
+        <td class="right">2,968,740</td>
+        <td class="right bad">+666,871</td>
+        <td class="bad"><b>Deterioration:</b> higher loss realization from 5 MPD into WO in Dec (may reflect policy timing / operational batch).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3) Roll-rate interpretation for 2025-12 (how analysts would read the matrix)</h3>
+  <div class="callout">
+    <h4>Early-stage (Current &amp; X MPD)</h4>
+    <ul>
+      <li><b>Primary improvement driver (MoM):</b> the <b>Current→X MPD</b> inflow dropped sharply (~$9.0m). This typically indicates improved payment behavior or favorable billing/seasonality in December.</li>
+      <li><b>Cure strength improved materially:</b> <b>X MPD→Current</b> increased by ~$10.8m, suggesting collections effectiveness improved and/or customers caught up.</li>
+      <li><b>Watch-out:</b> despite better inflow and cure, persistence in X MPD remains large (~$18.6m), so monitoring next-month roll into 1 MPD remains important.</li>
+    </ul>
+
+    <h4>Mid-stage (1–3 MPD: 31–120 DPD)</h4>
+    <ul>
+      <li><b>Mixed MoM:</b> less X MPD rolling to 1 MPD (good), but a slight increase in <b>1 MPD→2 MPD</b> (warning signal for the 60+ pipeline).</li>
+      <li><b>Improvement in later mid-stage:</b> <b>2 MPD→3 MPD</b> and <b>3 MPD→4 MPD</b> both decreased, easing pressure on the 120+ DPD tail.</li>
+    </ul>
+
+    <h4>Late-stage and losses (4–5 MPD, WO)</h4>
+    <ul>
+      <li><b>Loss realization increased:</b> <b>5 MPD→WO</b> rose to ~$3.0m (material). This is often driven by write-off policy timing (e.g., end-of-year catch-up) rather than sudden behavioral change, but it still impacts P&amp;L.</li>
+      <li><b>WO stock continues to grow:</b> WO→WO is ~$226.9m in Dec-25 (cumulative historical). This should be excluded from in-force delinquency ratios but included for loss stock reporting.</li>
+    </ul>
+  </div>
+
+  <h2>Bucket-by-bucket trend summary (ZP)</h2>
+  <p class="subtle">
+    Focus is on buckets and transitions with material balances (&gt;$100k). “Improvement” means migration to lower delinquency (e.g., X MPD→Current) or reduced forward roll;
+    “Deterioration” means higher forward roll or higher loss realization.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Bucket (as a state)</th>
+        <th>What analysts examine</th>
+        <th>MoM (Dec-25 vs Nov-25)</th>
+        <th>YoY (Dec-25 vs Dec-24)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>b.Current</b></td>
+        <td>
+          <ul class="small">
+            <li>Flow to X MPD (early delinquency formation)</li>
+            <li>Stability (Current→Current)</li>
+          </ul>
+        </td>
+        <td>
+          <ul class="small">
+            <li class="good"><b>Improvement:</b> Current→X MPD fell from ~$29.0m to ~$20.0m.</li>
+            <li class="good">Current→Current slightly increased (~+$0.6m).</li>
+          </ul>
+        </td>
+        <td class="small">
+          <span class="warn"><b>Limited with provided extract:</b></span> 2024-12 is available, but this file extract does not include full 2025-12 vs 2024-12 “Current outflow” comparators for all flows in a single summary table here.
+          Recommended: compute YoY delinq formation rate = (Current→X MPD)/Total Current.
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>e.X MPD</b> (1–30 DPD)</td>
+        <td>
+          <ul class="small">
+            <li>Cure to Current</li>
+            <li>Roll to 1 MPD (31–60 DPD)</li>
+            <li>Persistence (X→X)</li>
+          </ul>
+        </td>
+        <td>
+          <ul class="small">
+            <li class="good"><b>Improvement:</b> X→Current jumped to ~$23.8m (from ~$13.0m).</li>
+            <li class="good">X→1 MPD decreased to ~$5.88m (from ~$6.72m).</li>
+            <li class="good">X→X slightly decreased (~-$0.84m).</li>
+          </ul>
+        </td>
+        <td class="small">
+          YoY assessment requires comparing Dec-25 vs Dec-24 for the same flows (X→Current, X→1 MPD, X→X). 2024-12 exists, but a full YoY roll-rate computation should be produced from the full table (recommended as an appendix KPI pack).
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>f.1 MPD</b> (31–60 DPD)</td>
+        <td>
+          <ul class="small">
+            <li>Cure to Current</li>
+            <li>Roll to 2 MPD (61–90 DPD)</li>
+          </ul>
+        </td>
+        <td>
+          <ul class="small">
+            <li class="good">1 MPD→Current increased to ~$0.73m (from ~$0.55m).</li>
+            <li class="warn"><b>Slight deterioration:</b> 1 MPD→2 MPD increased to ~$4.38m (from ~$4.25m).</li>
+          </ul>
+        </td>
+        <td class="small">Same note: compute YoY roll rate 1→2 and cure rate 1→Current for Dec-24 vs Dec-25.</td>
+      </tr>
+
+      <tr>
+        <td><b>g.2 MPD</b> (61–90 DPD)</td>
+        <td>
+          <ul class="small">
+            <li>Roll to 3 MPD (91–120 DPD)</li>
+            <li>Cure to Current / step-down to 1 MPD</li>
+          </ul>
+        </td>
+        <td>
+          <ul class="small">
+            <li class="good">2 MPD→3 MPD decreased to ~$3.51m (from ~$3.79m).</li>
+            <li class="good">2 MPD→Current slightly increased (~$0.226m vs ~$0.225m; effectively flat).</li>
+          </ul>
+        </td>
+        <td class="small">YoY requires Dec-24 pipeline comparison; recommended to focus on 60+ and 90+ entry rates.</td>
+      </tr>
+
+      <tr>
+        <td><b>h.3 MPD</b> (91–120 DPD)</td>
+        <td>
+          <ul class="small">
+            <li>Roll to 4 MPD (121–150 DPD)</li>
+            <li>Cure to Current</li>
+          </ul>
+        </td>
+        <td>
+          <ul class="small">
+            <li class="good"><b>Improvement:</b> 3 MPD→4 MPD fell materially (~$3.14m vs ~$3.78m).</li>
+            <li class="good">3 MPD→Current increased modestly (~$0.119m vs ~$0.104m).</li>
+          </ul>
+        </td>
+        <td class="small">YoY comparison recommended on “3→4 roll rate” as a leading indicator of 150+ build.</td>
+      </tr>
+
+      <tr>
+        <td><b>i.4 MPD</b> (121–150 DPD)</td>
+        <td>
+          <ul class="small">
+            <li>Roll to 5 MPD (151–180 DPD)</li>
+            <li>Cure to Current</li>
+          </ul>
+        </td>
+        <td>
+          <ul class="small">
+            <li class="warn">4 MPD→5 MPD increased slightly (~$3.33m vs ~$3.25m).</li>
+            <li class="warn">4 MPD→Current increased (~$0.056m vs ~$0.047m), but still small relative to roll-forward volumes.</li>
+          </ul>
+        </td>
+        <td class="small">YoY recommended: track 120+ roll-forward and any policy/collection changes affecting this band.</td>
+      </tr>
+
+      <tr>
+        <td><b>j.5 MPD</b> (151–180 DPD)</td>
+        <td>
+          <ul class="small">
+            <li>Flow to WO (loss realization)</li>
+            <li>Any cures/step-downs (rare, but monitor)</li>
+          </ul>
+        </td>
+        <td>
+          <ul class="small">
+            <li class="bad"><b>Deterioration:</b> 5 MPD→WO rose to ~$3.0m (from ~$2.3m).</li>
+            <li class="good">5 MPD→Current decreased (~$0.022m vs ~$0.028m; still immaterial).</li>
+          </ul>
+        </td>
+        <td class="small">YoY recommended: compare Dec-24 vs Dec-25 charge-off flow from 5 MPD to WO.</td>
+      </tr>
+
+      <tr>
+        <td><b>a.WO</b></td>
+        <td>
+          <ul class="small">
+            <li>WO inflows (from delinquency buckets)</li>
+            <li>WO stock (WO→WO) separately tracked</li>
+          </ul>
+        </td>
+        <td>
+          <ul class="small">
+            <li>WO→WO increased to ~$226.9m (from ~$225.6m): growth in historical stock.</li>
+            <li class="bad">Inflow from 5 MPD into WO increased materially (see above).</li>
+          </ul>
+        </td>
+        <td class="small">
+          With 2024-12 present, analysts would report YoY change in WO stock (WO→WO) and YoY charge-off flow.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Actionable recommendations (ZP)</h2>
+  <div class="callout">
+    <h3>Immediate (next month monitoring)</h3>
+    <ul>
+      <li><b>Validate the Dec-25 improvement in early delinquency:</b> confirm if the large MoM drop in <i>Current→X MPD</i> is seasonal (holiday effects), billing cycle timing, or a sustained improvement.</li>
+      <li><b>Stress-test the “pipeline”:</b> despite better early cure, the <i>1 MPD→2 MPD</i> roll increased MoM—monitor Jan-26 for lagged deterioration.</li>
+      <li><b>Investigate write-off spike:</b> the MoM increase in <i>5 MPD→WO</i> suggests operational/policy timing. Confirm whether thresholds/batch processes changed in Dec.</li>
+    </ul>
+
+    <h3>Collections / strategy levers</h3>
+    <ul>
+      <li><b>Target X MPD cohorts:</b> keep investment in early-stage collections given the strong observed cure uplift (X→Current). This is typically the highest ROI band.</li>
+      <li><b>Intervene at 1 MPD:</b> the slight MoM rise in 1→2 roll implies some customers are failing to stabilize; consider tighter contact strategy or hardship triage.</li>
+      <li><b>Late-stage:</b> if WO timing is policy-driven, ensure adequate pre-charge-off actions are executed earlier (3–4 MPD), where MoM roll improvements suggest opportunity.</li>
+    </ul>
+  </div>
+
+  <h2>Notes & limitations</h2>
+  <ul class="note">
+    <li>This response is based on the records provided in the prompt (portfolio ZP, multiple months). If additional portfolios exist in the full 571 rows, the same structure should be replicated per PORTFOLIO_ID.</li>
+    <li>“YoY” requires full Dec-24 vs Dec-25 roll-rate calculation per bucket using consistent denominators (total balance leaving the source bucket). The dataset includes 2024-12 and 2025-12, so a full KPI appendix can be produced if the complete table is supplied for automated computation.</li>
+    <li>WO is excluded from “in-force” ratios; WO→WO is a stock measure, not a performance roll.</li>
+  </ul>
+
+</body>
+</html>
+```

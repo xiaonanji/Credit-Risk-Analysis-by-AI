@@ -1,0 +1,180 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumer Credit Risk: Roll Rate & Migration Analysis</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f9f9f9; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; background: #fff; padding: 30px; box-shadow: 0 0 10px rgba(0,0,0,0.1); border-radius: 8px; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 25px; }
+        h3 { color: #7f8c8d; font-size: 1.1em; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9em; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: right; }
+        th { background-color: #f2f6f8; color: #2c3e50; text-align: center; }
+        td:first-child { text-align: left; font-weight: bold; }
+        .positive { color: green; font-weight: bold; }
+        .negative { color: red; font-weight: bold; }
+        .neutral { color: #7f8c8d; }
+        .summary-box { background-color: #e8f6f3; border-left: 5px solid #1abc9c; padding: 15px; margin-bottom: 20px; }
+        .alert-box { background-color: #fdedec; border-left: 5px solid #e74c3c; padding: 15px; margin-bottom: 20px; }
+        ul { margin-top: 5px; }
+        li { margin-bottom: 5px; }
+        .footer { margin-top: 40px; font-size: 0.8em; color: #7f8c8d; text-align: center; border-top: 1px solid #eee; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Credit Risk Portfolio Analysis Report</h1>
+    <p><strong>Portfolio ID:</strong> ZP &nbsp;|&nbsp; <strong>Reporting Month:</strong> December 2025 (2025-12)</p>
+    <p><strong>Prepared By:</strong> Credit Risk Analytics Team</p>
+
+    <div class="summary-box">
+        <h3>Executive Summary</h3>
+        <ul>
+            <li><strong>Overall Credit Quality:</strong> The portfolio demonstrates a significant improvement in front-end credit quality. The entry rate into delinquency (Current to 1-30 DPD) has decreased to <strong>3.3%</strong> in Dec-25, down from 4.7% in Nov-25 and 5.9% in Dec-24.</li>
+            <li><strong>Mid-Stage Recovery:</strong> Following a deterioration in November 2025, roll rates in mid-stage delinquency (30-60 DPD) have normalized, returning to YoY benchmark levels.</li>
+            <li><strong>Portfolio Contraction:</strong> The "Current" bucket balance has decreased by approximately <strong>12% YoY</strong> (from $664M to $585M), indicating a shrinking portfolio or tightening origination standards.</li>
+        </ul>
+    </div>
+
+    <h2>1. Portfolio Composition & "In-Force" Balance</h2>
+    <p><em>Note: Analysis excludes Write-Off (WO) accounts. Comparison focused on net balance of active accounts.</em></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Bucket</th>
+                <th>Dec-2024 Balance</th>
+                <th>Nov-2025 Balance</th>
+                <th>Dec-2025 Balance</th>
+                <th>YoY Change</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>b.Current</td>
+                <td>$664.8M</td>
+                <td>$584.5M</td>
+                <td>$585.1M</td>
+                <td class="negative">-12.0%</td>
+            </tr>
+            <tr>
+                <td>e.X MPD (1-30)</td>
+                <td>$49.8M</td>
+                <td>$40.3M</td>
+                <td>$49.2M</td>
+                <td class="neutral">-1.2%</td>
+            </tr>
+            <tr>
+                <td>f.1 MPD (31-60)</td>
+                <td>$8.5M</td>
+                <td>$7.0M</td>
+                <td>$7.7M</td>
+                <td class="negative">-9.4%</td>
+            </tr>
+            <tr>
+                <td>g.2 MPD (61-90)</td>
+                <td>$5.6M</td>
+                <td>$5.3M</td>
+                <td>$5.0M</td>
+                <td class="positive">-10.7%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Roll Rate Analysis (Balance Weighted)</h2>
+    <p>The following table tracks the percentage of balance that "rolls forward" to the next worse bucket compared to the total balance in the source bucket from the previous month.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Transition Path</th>
+                <th>Dec-24 Rate<br><small>(YoY Benchmark)</small></th>
+                <th>Nov-25 Rate<br><small>(Prior Month)</small></th>
+                <th>Dec-25 Rate<br><small>(Current)</small></th>
+                <th>MoM Impact</th>
+                <th>YoY Impact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Current &rarr; X MPD (1-30)</td>
+                <td>5.9%</td>
+                <td>4.7%</td>
+                <td>3.3%</td>
+                <td class="positive">Improvement &#9660;</td>
+                <td class="positive">Improvement &#9660;</td>
+            </tr>
+            <tr>
+                <td>X MPD &rarr; 1 MPD (31-60)</td>
+                <td>12.2%</td>
+                <td>16.8%</td>
+                <td>12.0%</td>
+                <td class="positive">Recovery &#9660;</td>
+                <td class="positive">Stable &#8212;</td>
+            </tr>
+            <tr>
+                <td>1 MPD &rarr; 2 MPD (61-90)</td>
+                <td>56.5%</td>
+                <td>60.1%</td>
+                <td>56.9%</td>
+                <td class="positive">Improvement &#9660;</td>
+                <td class="neutral">Stable &#8212;</td>
+            </tr>
+            <tr>
+                <td>2 MPD &rarr; 3 MPD (91-120)</td>
+                <td>72.3%</td>
+                <td>71.3%</td>
+                <td>70.0%</td>
+                <td class="positive">Improvement &#9660;</td>
+                <td class="positive">Improvement &#9660;</td>
+            </tr>
+             <tr>
+                <td>3 MPD &rarr; 4 MPD (121-150)</td>
+                <td>76.4%</td>
+                <td>78.0%</td>
+                <td>77.2%</td>
+                <td class="positive">Stable &#9660;</td>
+                <td class="negative">Deterioration &#9650;</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Specific Bucket Insights</h2>
+
+    <h3>Front-End (Current & Early Delinquency)</h3>
+    <p>The front-end performance in December 2025 is <strong>exceptionally strong</strong>.</p>
+    <ul>
+        <li><strong>Current Bucket:</strong> The "Slippage" rate (balance moving from Current to 1-30 DPD) dropped to 3.3%. This is a significant positive indicator for Q1 2026 credit losses, suggesting the incoming intake of delinquency is shrinking.</li>
+        <li><strong>X MPD (1-30 DPD):</strong> In November 2025, we observed a spike in the roll rate to 16.8%. This has corrected in December (12.0%), suggesting the November spike may have been operational (e.g., fewer collection days) or seasonal, rather than a fundamental credit shift.</li>
+    </ul>
+
+    <h3>Mid-Range (30 to 90 DPD)</h3>
+    <p>Mid-range buckets are showing stabilization after a volatile November.</p>
+    <ul>
+        <li><strong>1 MPD (31-60 DPD):</strong> The roll rate to 2 MPD improved from 60.1% to 56.9%. While over half of these accounts continue to deteriorate, the downward trend is positive.</li>
+        <li><strong>Cure Rates:</strong> There is a healthy flow of accounts curing. For example, in the 1 MPD bucket, approximately $2.1M in balance cured back to "Current" or "X MPD", providing a buffer against net loss.</li>
+    </ul>
+
+    <h3>Back-End & Write-Offs (90+ DPD)</h3>
+    <ul>
+        <li><strong>Roll to Write-Off:</strong> Flow from the 5 MPD (150-180 days) bucket into Write-Off (WO) remains high, as expected for this stage of delinquency.</li>
+        <li><strong>Volume:</strong> The net balance flowing from 5 MPD into WO in Dec-25 was <strong>$2.96M</strong>. This is an improvement compared to the $3.22M loss realized in Dec-24, though higher than the $2.30M in Nov-25.</li>
+    </ul>
+
+    <div class="alert-box">
+        <h3>Areas for Monitoring</h3>
+        <p>While roll rates are improving, the <strong>Portfolio Contraction</strong> (-12% YoY in Current balance) poses a strategic risk. If the denominator (Current Balance) shrinks faster than the numerator (Delinquent Balance) in future months, reported delinquency ratios (e.g., 30+ Rate %) may appear to rise artificially even if the absolute delinquent dollars are flat.</p>
+    </div>
+
+    <div class="footer">
+        Report generated based on DPD transition CSV data. All figures in USD. Analysis restricted to buckets >$100k net balance.
+    </div>
+</div>
+
+</body>
+</html>
+```

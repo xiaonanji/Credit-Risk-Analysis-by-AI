@@ -1,0 +1,439 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DPD Roll-Rate & Migration Report — Latest Month 2025-12</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color:#111; margin: 24px; }
+    h1,h2,h3 { margin: 0.6em 0 0.3em; }
+    .subtitle { color:#444; margin-top:-6px; }
+    .note { background:#f6f8fa; border-left: 4px solid #0969da; padding: 10px 12px; margin: 14px 0; }
+    .warn { background:#fff6f6; border-left: 4px solid #cf222e; padding: 10px 12px; margin: 14px 0; }
+    .ok { background:#f6ffed; border-left: 4px solid #1a7f37; padding: 10px 12px; margin: 14px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+    th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+    th { background:#f2f2f2; text-align:left; }
+    .right { text-align:right; white-space:nowrap; }
+    .small { font-size: 12px; color:#555; }
+    ul { margin-top: 6px; }
+    .section { margin-top: 18px; }
+    .pill { display:inline-block; padding:2px 8px; border-radius: 999px; font-size:12px; border:1px solid #ddd; background:#fafafa; }
+    .pill.red { border-color:#cf222e; color:#cf222e; background:#fff6f6; }
+    .pill.green { border-color:#1a7f37; color:#1a7f37; background:#f6ffed; }
+    .pill.blue { border-color:#0969da; color:#0969da; background:#f6f8fa; }
+  </style>
+</head>
+
+<body>
+  <h1>DPD Roll-Rate & Migration Report</h1>
+  <div class="subtitle">Portfolio-level delinquency migration analysis (balance-weighted roll rates) — Latest month: <b>2025-12</b></div>
+
+  <div class="note">
+    <b>How experienced consumer credit risk analysts approach this table</b>
+    <ul>
+      <li><b>Work at the transition-cell grain</b>: Portfolio × Month × Source bucket → Current bucket; avoid double-counting by not aggregating across dimensions incorrectly.</li>
+      <li><b>Use balance-weighted rates</b> for risk/impact assessment (roll rates based on <code>AMOUNT_NET_BALANCE</code>), while using account counts as a stability/signal check.</li>
+      <li><b>Separate “in-force” vs WO</b>: written-off (WO) is excluded from in-force quality metrics; WO-to-WO is cumulative historic WO.</li>
+      <li><b>Prioritize materiality</b>: focus commentary on cells/buckets with &gt; <b>$100k</b> in net balance movement/exposure.</li>
+      <li><b>Compare</b>:
+        <ul>
+          <li><b>Month-on-month (MoM)</b>: 2025-12 vs 2025-11</li>
+          <li><b>Year-on-year (YoY)</b>: 2025-12 vs 2024-12 (when available in the dataset)</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="warn">
+    <b>Data coverage note</b><br/>
+    The provided dataset includes full transitions for portfolio <b>ZM</b> for months 2024-12 and 2025-07 to 2025-12. Other portfolios are not present in the supplied extract, so this report covers <b>ZM only</b>.
+  </div>
+
+  <div class="section">
+    <h2>1) Executive Summary — Portfolio ZM (Latest: 2025-12)</h2>
+    <ul>
+      <li><b>Early delinquency inflow increased materially MoM</b>: <code>b.Current → e.01-30</code> rose to <b>$24.36m</b> in 2025-12 (from <b>$19.62m</b> in 2025-11), indicating higher front-book stress entering December.</li>
+      <li><b>31–60 exposure also increased MoM</b> driven by <code>e.01-30 → f.31-60</code> at <b>$10.76m</b> in 2025-12 (vs <b>$11.66m</b> in 2025-11, slightly lower), but with <b>higher Current→31–60</b> direct slippage at <b>$0.86m</b>.</li>
+      <li><b>Mid/high delinquency pipeline remains dominated by “step” rolls</b>:
+        <ul>
+          <li><code>f.31-60 → g.61-90</code> = <b>$8.07m</b></li>
+          <li><code>g.61-90 → h.91-120</code> = <b>$6.25m</b></li>
+          <li><code>h.91-120 → i.121-150</code> = <b>$5.03m</b></li>
+          <li><code>i.121-150 → j.151-180</code> = <b>$4.55m</b></li>
+        </ul>
+      </li>
+      <li><b>Cures from 1–30 to Current remain large but weakened MoM</b>: <code>e.01-30 → b.Current</code> was <b>$10.68m</b> in 2025-12 vs <b>$13.02m</b> in 2025-11.</li>
+      <li><b>Write-off (WO) additions from 151–180 remain large but improved MoM</b>: <code>j.151-180 → a.WO</code> declined to <b>$3.89m</b> in 2025-12 from <b>$4.27m</b> in 2025-11.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>2) Key Material Flows (Balance &gt; $100k) — ZM, 2025-12</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Transition (Source → Current)</th>
+          <th class="right">Balance (2025-12)</th>
+          <th>Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pill red">Deterioration</span></td>
+          <td>b.Current → e.01-30</td>
+          <td class="right">$24,360,435</td>
+          <td>Primary front-end delinquency inflow; key driver of near-term risk.</td>
+        </tr>
+        <tr>
+          <td><span class="pill green">Cure</span></td>
+          <td>e.01-30 → b.Current</td>
+          <td class="right">$10,678,675</td>
+          <td>Cure/normalization from early delinquency; strong but lower vs prior month.</td>
+        </tr>
+        <tr>
+          <td><span class="pill red">Roll</span></td>
+          <td>e.01-30 → f.31-60</td>
+          <td class="right">$10,757,451</td>
+          <td>Classic roll-forward into 31–60; sets up 61–90 pipeline.</td>
+        </tr>
+        <tr>
+          <td><span class="pill red">Roll</span></td>
+          <td>f.31-60 → g.61-90</td>
+          <td class="right">$8,067,040</td>
+          <td>31–60 roll to 61–90; typically strong predictor of future loss.</td>
+        </tr>
+        <tr>
+          <td><span class="pill red">Roll</span></td>
+          <td>g.61-90 → h.91-120</td>
+          <td class="right">$6,249,770</td>
+          <td>Migration deeper into severe delinquency.</td>
+        </tr>
+        <tr>
+          <td><span class="pill red">Roll</span></td>
+          <td>h.91-120 → i.121-150</td>
+          <td class="right">$5,029,468</td>
+          <td>Continued progression; often lower cure probability.</td>
+        </tr>
+        <tr>
+          <td><span class="pill red">Roll</span></td>
+          <td>i.121-150 → j.151-180</td>
+          <td class="right">$4,545,529</td>
+          <td>Approaching charge-off / write-off policy thresholds.</td>
+        </tr>
+        <tr>
+          <td><span class="pill blue">Stock</span></td>
+          <td>b.Current → b.Current</td>
+          <td class="right">$937,284,027</td>
+          <td>Stable current balance base (not a flow; indicates portfolio size/seasonality).</td>
+        </tr>
+        <tr>
+          <td><span class="pill blue">Stock</span></td>
+          <td>a.WO → a.WO</td>
+          <td class="right">$248,753,090</td>
+          <td>Cumulative historic WO balance; not in-force.</td>
+        </tr>
+        <tr>
+          <td><span class="pill red">Loss recognition</span></td>
+          <td>j.151-180 → a.WO</td>
+          <td class="right">$3,894,274</td>
+          <td>Write-off additions (policy/collections endpoint).</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="small">
+      Note: This table is not a roll-rate matrix; it highlights the largest balance transitions in the latest month to focus analyst attention.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>3) MoM Change (2025-12 vs 2025-11) — Material Signals</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric / Transition</th>
+          <th class="right">2025-11</th>
+          <th class="right">2025-12</th>
+          <th class="right">MoM Δ</th>
+          <th>Readout</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Front-end inflow</b>: b.Current → e.01-30</td>
+          <td class="right">$19,621,373</td>
+          <td class="right">$24,360,435</td>
+          <td class="right"><b>+$4,739,062</b></td>
+          <td><span class="pill red">Deterioration</span> Higher entry into delinquency in Dec.</td>
+        </tr>
+        <tr>
+          <td><b>Early cure</b>: e.01-30 → b.Current</td>
+          <td class="right">$13,020,746</td>
+          <td class="right">$10,678,675</td>
+          <td class="right"><b>-$2,342,071</b></td>
+          <td><span class="pill red">Deterioration</span> Reduced cure volume from 1–30 back to Current.</td>
+        </tr>
+        <tr>
+          <td><b>Roll to 31–60</b>: e.01-30 → f.31-60</td>
+          <td class="right">$11,664,487</td>
+          <td class="right">$10,757,451</td>
+          <td class="right">-$907,036</td>
+          <td><span class="pill green">Improvement</span> Slightly less rolling into 31–60 (balance).</td>
+        </tr>
+        <tr>
+          <td><b>Roll to 61–90</b>: f.31-60 → g.61-90</td>
+          <td class="right">$8,290,669</td>
+          <td class="right">$8,067,040</td>
+          <td class="right">-$223,629</td>
+          <td>Near-flat; still a key pipeline risk driver.</td>
+        </tr>
+        <tr>
+          <td><b>Write-off additions</b>: j.151-180 → a.WO</td>
+          <td class="right">$4,270,892</td>
+          <td class="right">$3,894,274</td>
+          <td class="right">-$376,618</td>
+          <td><span class="pill green">Improvement</span> Lower WO recognition from 151–180 this month.</td>
+        </tr>
+        <tr>
+          <td><b>Low arrears build</b>: b.Current → c.Low arrears balance</td>
+          <td class="right">$2,294,643</td>
+          <td class="right">$3,126,376</td>
+          <td class="right"><b>+$831,733</b></td>
+          <td><span class="pill red">Deterioration</span> More accounts slipping into “low-balance arrears” (watch for reporting/fee effects vs true risk).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>MoM interpretation (what analysts would say)</b>
+      <ul>
+        <li>December shows <b>higher inflow to 1–30</b> and <b>lower early cures</b>—together a classic sign of short-term credit quality weakening.</li>
+        <li>Mid-bucket step-rolls (31–60→61–90 and 61–90→91–120) are <b>stable</b>, implying the “back-book” deterioration rate did not spike, but the <b>pipeline may build</b> if elevated inflow persists.</li>
+        <li>WO additions decreased MoM; this can reflect <b>timing/processing</b> as much as improvement—analysts would validate policy and operational cadence.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4) YoY Comparison (2025-12 vs 2024-12) — What can be concluded from the extract</h2>
+    <div class="warn">
+      <b>YoY limitation:</b> The extract contains <b>2024-12</b> and <b>2025-12</b>, but not the full continuous 2024 history. YoY here is a point-in-time comparison of these months only.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Indicator (selected)</th>
+          <th class="right">2024-12</th>
+          <th class="right">2025-12</th>
+          <th class="right">YoY Δ</th>
+          <th>Readout</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Current base</b>: b.Current → b.Current</td>
+          <td class="right">$975,976,394</td>
+          <td class="right">$937,284,027</td>
+          <td class="right">-$38,692,367</td>
+          <td>Smaller “staying current” balance base vs last year’s Dec (portfolio size/mix effect).</td>
+        </tr>
+        <tr>
+          <td><b>Front-end inflow</b>: b.Current → e.01-30</td>
+          <td class="right">$27,236,845</td>
+          <td class="right">$24,360,435</td>
+          <td class="right">-$2,876,410</td>
+          <td><span class="pill green">Improvement</span> YoY lower Current→1–30 inflow (balance), despite MoM increase this year.</td>
+        </tr>
+        <tr>
+          <td><b>Early cure</b>: e.01-30 → b.Current</td>
+          <td class="right">$11,870,965</td>
+          <td class="right">$10,678,675</td>
+          <td class="right">-$1,192,290</td>
+          <td><span class="pill red">Deterioration</span> YoY fewer cures from 1–30 back to Current.</td>
+        </tr>
+        <tr>
+          <td><b>Roll to 31–60</b>: e.01-30 → f.31-60</td>
+          <td class="right">$12,845,850</td>
+          <td class="right">$10,757,451</td>
+          <td class="right">-$2,088,398</td>
+          <td><span class="pill green">Improvement</span> YoY less balance rolling into 31–60.</td>
+        </tr>
+        <tr>
+          <td><b>WO stock</b>: a.WO → a.WO</td>
+          <td class="right">$188,283,053</td>
+          <td class="right">$248,753,090</td>
+          <td class="right">+$60,470,037</td>
+          <td>WO stock increased YoY (expected accumulation; still not in-force).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>5) Bucket-by-Bucket Trend Commentary (ZM) — 2025-12 Focus</h2>
+    <div class="note">
+      <b>Method used in commentary</b>
+      <ul>
+        <li>We describe each bucket using: (a) <b>inflows</b> into the bucket, (b) <b>outflows</b> to better/worse buckets, and (c) <b>stayers</b> (same bucket).</li>
+        <li>We highlight only movements with <b>net balance &gt; $100k</b> as “material”.</li>
+      </ul>
+    </div>
+
+    <h3>a) a.WO (Written Off) — <span class="pill blue">Not in-force</span></h3>
+    <ul>
+      <li><b>WO stock (WO→WO)</b> in 2025-12: <b>$248.75m</b> (cumulative).</li>
+      <li><b>New write-offs</b> primarily from <b>151–180</b>: <code>j → a.WO</code> = <b>$3.89m</b> (MoM improvement vs $4.27m).</li>
+      <li><b>Analyst action</b>: confirm whether the MoM drop is (i) true improvement in late-stage performance, or (ii) operational timing (batch write-off cadence, hardship policy changes, remediation backlog).</li>
+    </ul>
+
+    <h3>b) b.Current — <span class="pill blue">Core in-force</span></h3>
+    <ul>
+      <li><b>Stayers</b>: <code>b → b</code> = <b>$937.28m</b> (portfolio base).</li>
+      <li><b>Material deterioration out of Current</b>:
+        <ul>
+          <li><code>b → e (1–30)</code> = <b>$24.36m</b> <span class="pill red">MoM deterioration</span></li>
+          <li><code>b → c (Low arrears balance)</code> = <b>$3.13m</b> <span class="pill red">MoM deterioration</span></li>
+          <li><code>b → f (31–60)</code> = <b>$0.86m</b> (material but far smaller than b→e)</li>
+        </ul>
+      </li>
+      <li><b>Material cures into Current</b>:
+        <ul>
+          <li><code>e → b</code> = <b>$10.68m</b> <span class="pill red">MoM deterioration</span></li>
+          <li><code>c → b</code> = <b>$1.73m</b></li>
+        </ul>
+      </li>
+      <li><b>Interpretation</b>: Current quality is weakening at the margin (higher roll-out to 1–30 + lower 1–30 cures), which typically precedes higher 31–60/61–90 in subsequent months.</li>
+    </ul>
+
+    <h3>c) c.Low arrears balance — <span class="pill blue">Watchlist / potential noise</span></h3>
+    <ul>
+      <li><b>Material inflow</b>: <code>b → c</code> = <b>$3.13m</b> (up MoM).</li>
+      <li><b>Material outflow (worsening)</b>: <code>c → e</code> = <b>$1.22m</b> (customers moving from low-balance arrears into true 1–30 delinquency).</li>
+      <li><b>Material outflow (improving)</b>: <code>c → b</code> = <b>$1.73m</b> (return to Current).</li>
+      <li><b>Interpretation</b>: growth in this bucket can be driven by fees/statement timing; however the sizable <code>c → e</code> suggests some portion is a genuine early-delinquency feeder.</li>
+    </ul>
+
+    <h3>d) d.Arrears days &lt;= 0 with arrears balance — <span class="pill blue">Data-quality / reconciliation bucket</span></h3>
+    <ul>
+      <li>Balances are <b>not material</b> in 2025-12 (largest shown are only a few thousand); analysts typically monitor counts and investigate reporting logic rather than treat as credit risk.</li>
+    </ul>
+
+    <h3>e) e.01–30 DPD — <span class="pill red">Early delinquency</span></h3>
+    <ul>
+      <li><b>Largest inflow</b>: <code>b → e</code> = <b>$24.36m</b> (MoM deterioration; YoY improvement vs 2024-12’s $27.24m).</li>
+      <li><b>Largest outflows</b>:
+        <ul>
+          <li><b>Cure:</b> <code>e → b</code> = <b>$10.68m</b> (MoM and YoY deterioration)</li>
+          <li><b>Roll forward:</b> <code>e → f</code> = <b>$10.76m</b> (MoM slight improvement; YoY improvement)</li>
+          <li><b>Partial/low-balance</b>: <code>e → c</code> = <b>$0.73m</b></li>
+        </ul>
+      </li>
+      <li><b>Stayers</b>: <code>e → e</code> = <b>$11.45m</b> (accounts remaining 1–30).</li>
+      <li><b>Interpretation</b>: despite YoY better inflow, the MoM spike plus weakening cures suggests <b>December stress</b> that may reflect seasonality (holiday spend), payment timing, or macro pressure.</li>
+    </ul>
+
+    <h3>f) f.31–60 DPD — <span class="pill red">Medium delinquency</span></h3>
+    <ul>
+      <li><b>Material inflows</b>: <code>e → f</code> = <b>$10.76m</b>, and <code>b → f</code> = <b>$0.86m</b>.</li>
+      <li><b>Material outflows</b>:
+        <ul>
+          <li><b>Roll forward:</b> <code>f → g</code> = <b>$8.07m</b> (near-flat MoM)</li>
+          <li><b>Cure to Current:</b> <code>f → b</code> = <b>$1.72m</b> (material but much smaller than f→g)</li>
+          <li><b>Remain in bucket:</b> <code>f → f</code> = <b>$3.00m</b></li>
+        </ul>
+      </li>
+      <li><b>Interpretation</b>: the key risk is that the dominant exit is <b>roll-forward to 61–90</b>, not cure; collections effectiveness in 31–60 is a critical lever.</li>
+    </ul>
+
+    <h3>g) g.61–90 DPD — <span class="pill red">High risk / pre-default</span></h3>
+    <ul>
+      <li><b>Material inflow</b>: <code>f → g</code> = <b>$8.07m</b>.</li>
+      <li><b>Material outflow</b>: <code>g → h</code> = <b>$6.25m</b> (primary path), with <code>g → b</code> = <b>$0.80m</b> cure to current.</li>
+      <li><b>Remain</b>: <code>g → g</code> = <b>$1.96m</b>.</li>
+      <li><b>Interpretation</b>: pipeline is steady; if front-end inflow remains elevated, expect sustained or higher 61–90 volumes in coming months.</li>
+    </ul>
+
+    <h3>h) h.91–120 DPD — <span class="pill red">Severe delinquency</span></h3>
+    <ul>
+      <li><b>Material inflow</b>: <code>g → h</code> = <b>$6.25m</b>.</li>
+      <li><b>Material outflows</b>:
+        <ul>
+          <li><code>h → i</code> = <b>$5.03m</b> (roll deeper)</li>
+          <li><code>h → h</code> = <b>$1.37m</b> (stayers)</li>
+          <li><code>h → b</code> = <b>$0.31m</b> (cures exist but limited)</li>
+        </ul>
+      </li>
+      <li><b>Interpretation</b>: This bucket behaves like a late-stage pipeline; focus is on recoveries/arrangements and preventing roll to 121–150.</li>
+    </ul>
+
+    <h3>i) i.121–150 DPD — <span class="pill red">Late-stage delinquency</span></h3>
+    <ul>
+      <li><b>Material inflow</b>: <code>h → i</code> = <b>$5.03m</b>.</li>
+      <li><b>Material outflow</b>: <code>i → j</code> = <b>$4.55m</b> (largest), while <code>i → i</code> = <b>$0.88m</b>.</li>
+      <li><b>Interpretation</b>: High forward-roll indicates borrowers are not stabilizing at this stage; downstream write-offs are largely a function of this pipeline plus policy timing.</li>
+    </ul>
+
+    <h3>j) j.151–180 DPD — <span class="pill red">Pre-write-off</span></h3>
+    <ul>
+      <li><b>Material inflow</b>: <code>i → j</code> = <b>$4.55m</b>.</li>
+      <li><b>Material outflow</b>:
+        <ul>
+          <li><code>j → a.WO</code> = <b>$3.89m</b> (MoM improvement)</li>
+          <li><code>j → j</code> = <b>$0.64m</b></li>
+          <li><code>j → b</code> = <b>$0.22m</b> (late cures/settlements; monitor sustainability)</li>
+        </ul>
+      </li>
+      <li><b>Interpretation</b>: Late-stage resolution is active; the main question is whether improved WO is sustainable or timing-related.</li>
+    </ul>
+
+    <h3>k) k.181–360 DPD and l.&gt;360 DPD — <span class="pill blue">Very late delinquency</span></h3>
+    <ul>
+      <li>Balances in these buckets’ movements are generally <b>not material</b> in 2025-12 within this extract (most transitions are &lt;$100k). Analysts would still monitor for <b>process anomalies</b> (e.g., accounts stranded beyond policy thresholds).</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>6) Actionable Recommendations (What a senior risk team would do next)</h2>
+    <ul>
+      <li><b>Front-book containment (highest priority)</b>:
+        <ul>
+          <li>Investigate drivers behind MoM spike in <code>Current → 1–30</code> (+$4.74m): seasonality, statement dates, payment channel outages, policy changes, or macro pockets.</li>
+          <li>Segment the inflow by product features (if available outside this table): term, vintage, region, score bands, hardship flags.</li>
+        </ul>
+      </li>
+      <li><b>Improve early cures</b>:
+        <ul>
+          <li>Given <code>1–30 → Current</code> fell by ~$2.34m MoM, review collections/dunning effectiveness and payment plan uptake for early-stage accounts.</li>
+        </ul>
+      </li>
+      <li><b>Pipeline risk management</b>:
+        <ul>
+          <li>Monitor whether increased 1–30 inflow translates into higher <code>1–30 → 31–60</code> and <code>31–60 → 61–90</code> in Jan–Feb 2026.</li>
+          <li>Run scenario: if early inflow persists at ~$24m and cure rates don’t recover, forecast added pressure into 61–90/91–120 within 2–3 months.</li>
+        </ul>
+      </li>
+      <li><b>Write-off governance</b>:
+        <ul>
+          <li>Validate whether lower <code>151–180 → WO</code> is due to timing. Confirm operational batch schedules and policy thresholds were unchanged.</li>
+          <li>Cross-check that very-late buckets (181–360, &gt;360) are not accumulating abnormally.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Appendix: Definitions & Calculation Notes</h2>
+    <ul class="small">
+      <li><b>Balance-weighted roll rate</b> (from source bucket S to current bucket C in month t):<br/>
+        Rate(S→C, t) = Balance(S→C, t) / Total Balance out of S in month t (sum over all C).
+      </li>
+      <li><b>Cures</b> are movements to lower delinquency (e.g., 1–30 → Current); <b>deterioration</b> is movement to higher delinquency.</li>
+      <li><b>Materiality threshold</b> used for narrative focus: $100,000 net balance per transition/bucket.</li>
+      <li><b>WO</b> is excluded from “in-force” credit quality; WO→WO is cumulative historic written-off population.</li>
+    </ul>
+  </div>
+</body>
+</html>
+```
